@@ -18,7 +18,7 @@ If you installed it earlier from `dmuko/dmulife` (as `tahti@tahti` or `dmulife@d
 /plugin install tahti@tahti
 ```
 
-(Use `dmulife@dmulife` and `dmulife` in the first two lines if that is the name you installed it under. `/plugin marketplace list` shows it.)
+`/plugin marketplace list` and `/plugin list` show what you have. If it is registered as `dmulife`, remove that marketplace instead (`/plugin marketplace remove dmulife`), and if you have both `dmulife@dmulife` and `tahti@tahti` installed, uninstall both.
 
 On first use Claude opens Tahti's sign-in page. Sign in with your Tahti Cloud Apple Account and choose **Suggestions only**, the recommended access for these skills: Claude can read your plan and suggest tasks, which you accept or dismiss in Tahti's inbox, but it can't change your tasks. The skills use your own email and Slack connectors in Claude to read mail and messages.
 
