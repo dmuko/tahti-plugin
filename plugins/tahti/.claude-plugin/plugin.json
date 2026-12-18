@@ -1,0 +1,8 @@
+{
+  "name": "tahti",
+  "description": "Triage email and Slack into Tahti suggestions, capture tasks from conversations, and set up scheduled Tahti routines.",
+  "version": "0.3.0",
+  "author": {
+    "name": "dmuko"
+  }
+}

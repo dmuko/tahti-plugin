@@ -1,0 +1,16 @@
+{
+  "name": "tahti",
+  "owner": {
+    "name": "dmuko"
+  },
+  "metadata": {
+    "description": "Tahti's plugin for Claude Code: triage, task capture and scheduled routines with Tahti."
+  },
+  "plugins": [
+    {
+      "name": "tahti",
+      "source": "./plugins/tahti",
+      "description": "Bring email, Slack and conversations into Tahti as suggestions or tasks, and schedule your Tahti routines."
+    }
+  ]
+}
