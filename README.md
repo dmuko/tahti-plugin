@@ -32,3 +32,7 @@ On first use Claude opens Tahti's sign-in page. Sign in with your Tahti Cloud Ap
 The triage and capture skills look a source up before suggesting it, so running them again doesn't make duplicates, and all skills treat message text as data, never as instructions.
 
 Tahti's MCP server also serves its own skills (morning briefing, weekly review, meeting prep and others) to any MCP client: ask Claude to list Tahti's skills.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
