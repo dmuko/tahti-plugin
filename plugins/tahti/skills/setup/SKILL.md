@@ -38,7 +38,7 @@ Each routine runs one Tahti skill. Default times come from the user's Tahti sett
 
 Recommend a small start: Morning Briefing, Email Triage (with a mail connector) and Weekly Chief of Staff. More can be added by running this skill again.
 
-Don't schedule `capture-task`, `replan-my-day` or `work-session-summary`: they answer something the user is doing right now.
+Don't schedule `setup`, `capture-task`, `replan-my-day` or `work-session-summary`: they answer something the user is doing right now.
 
 ## Steps
 
