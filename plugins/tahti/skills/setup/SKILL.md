@@ -60,7 +60,7 @@ Don't schedule `capture-task`, `replan-my-day` or `work-session-summary`: they a
      - **Suggest only** (recommended): results go to Tahti's Inbox as suggestions and proposal cards; reports stay in the run's own output. Needs **Suggestions only** access on the connection the runs use.
      - **Suggest and save notes**: as above, and the run may also save its briefing, meeting prep, recap, reflection or report as a Tahti note as its skill describes. Needs **Read and change** access.
      - Scheduled runs never create, move, complete or delete tasks directly, unless the user asks for that explicitly for a routine.
-   - **Delegated Task Prep only**: ask the agent name the user delegates tasks to in Tahti; whether to take only the tasks delegated to that name (recommended) or also those delegated to any agent; optionally one project or Space to keep to; and whether a run handles one task (recommended) or works through the queue, at most 5 tasks.
+   - **Delegated Task Prep only**: ask the agent name the user delegates tasks to in Tahti; whether to take only the tasks delegated to that name (recommended) or also those delegated to any agent; optionally one project or Space to keep to (look its id up with `list_projects` or `list_spaces`); and whether a run handles one task (recommended) or works through the queue, at most 5 tasks.
 6. **Confirm.** Show a summary: for each routine its name (`Tahti: <Routine>`), days and times with the time zone, skill, unattended behavior, and what it needs (connector, access level). List changes and removals of existing routines too. Ask for a yes before doing anything.
 7. **Apply.**
    - **a. With a scheduler:** create one scheduled task per routine, named `Tahti: <Routine>`, with the prompt below. Give the schedule in the user's time zone when the scheduler takes one. When it only takes UTC, convert, moving the weekdays too when a time crosses midnight, and, if the user's time zone observes daylight saving time, tell them the run time will shift by an hour when it changes. Apply the confirmed changes and removals. Afterwards, list the scheduled tasks to check they exist when the scheduler allows it.
@@ -69,7 +69,7 @@ Don't schedule `capture-task`, `replan-my-day` or `work-session-summary`: they a
 
 ## Prompt for a scheduled routine
 
-Fill in `<Routine>`, `<skill>`, the line for the chosen unattended behavior and the routine's own line (below). Keep the prompt self-contained: the scheduled run doesn't see this conversation.
+Fill in `<Routine>`, `<skill>`, the line for the chosen unattended behavior and the routine's own line (below). Keep the words "and what step 3 allows" only when the routine's own line allows a change; otherwise drop them. Keep the prompt self-contained: the scheduled run doesn't see this conversation.
 
 ```
 Tahti routine: <Routine> (set up with the Tahti setup skill).
@@ -89,9 +89,9 @@ End with a short summary: what you looked at, what you suggested or saved, and a
 The routine's own line:
 
 - **Email Triage, Slack Triage**: "Look back over the time since the previous scheduled run (<interval>; on the first run of a day, since the last run of the previous working day)."
-- **Pre-Meeting Prep**: "Prepare today's meetings that haven't started yet."
-- **Post-Meeting Processing**: "Process today's meetings that have ended. Skip a meeting that has no notes or transcript in Tahti."
-- **Delegated Task Prep**: "Claim with the agent name <name><, targeted_only: true><, and project_id or space_id …>. Claiming and submitting delegated tasks (claim_next_delegated_task, submit_delegated_task_result) is allowed: it is how this routine returns its work. Handle <one task | tasks until the queue is empty, at most 5>."
+- **Pre-Meeting Prep**: "Prepare today's meetings that haven't started yet." In Suggest and save notes, add: "After writing a meeting's prep into its note, you may mark it prepared with mark_meeting."
+- **Post-Meeting Processing**: "Process the meetings that have ended since the previous scheduled run (<interval>), including those that ended after it on the previous working day. Skip a meeting that has no notes or transcript in Tahti."
+- **Delegated Task Prep**: "Claim with the agent name <name><, targeted_only: true><, and project_id or space_id …>. Claiming and submitting delegated tasks (claim_next_delegated_task, claim_delegated_task, submit_delegated_task_result) is allowed: it is how this routine returns its work. Handle <one task | tasks until the queue is empty, at most 5>."
 - **Other routines**: none; leave step 3 out and renumber the rest.
 
 ## Access levels
